@@ -1,0 +1,19 @@
+[package]
+name = "tls"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+mio = {version = "1", features = ["net", "os-poll"]}
+rustls = { version = "0.23.28", features = ["aws-lc-rs", "log"] }
+hickory-resolver = { version = "0.25", features = ["https-aws-lc-rs", "webpki-roots"] }
+
+log = { version = "0.4.8" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+env_logger = "0.11"
+rcgen = { version = "0.14", features = ["pem", "aws_lc_rs"] }
+tokio = { version = "1.34", features = ["io-util", "macros", "net", "rt"] }
+webpki = { package = "rustls-webpki", version = "0.103.4", features = ["alloc"] }
+webpki-roots = "1"
+clap = { version = "4.3", features = ["derive", "env"] }
